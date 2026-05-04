@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<!--
+  DOCTYPE tells the browser: "Hey! This is a modern HTML5 page."
+  Always put this at the very top of every HTML file.
+-->
+
+<html lang="en">
+<!--
+  <html> is the ROOT tag — it wraps EVERYTHING on the page.
+  lang="en" tells browsers and screen readers the page is in English.
+  Think of it like the outer cover of a book.
+-->
+
+<head>
+<!--
+  <head> is the INVISIBLE section of the page.
+  It holds settings, styles, and info about the page.
+  The user never sees <head> content directly on screen.
+-->
+
+  <meta charset="UTF-8">
+  <!--
+    charset="UTF-8" means: support all characters (letters, emojis, symbols).
+    Without this, special characters like © or ✂️ might break.
+  -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    This makes the page look correct on MOBILE phones.
+    Without it, the page would look tiny and zoomed out on phones.
+    - width=device-width → use the phone's actual screen width
+    - initial-scale=1.0  → don't zoom in or out at the start
+  -->
+
+  <title>ClothingCo — Home</title>
+  <!--
+    <title> sets the text shown on the browser TAB.
+    It is also what Google shows as the headline in search results.
+  -->
+
+  <!-- ===================== GOOGLE FONTS ===================== -->
+  <!--
+    The next two lines connect to Google's servers to download fancy fonts.
+    "preconnect" tells the browser to start connecting early (faster loading).
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!--
+    This actually loads two fonts:
+    1. Cormorant Garamond → elegant serif font used for headings
+    2. DM Sans           → clean modern font used for body text
+    The numbers (400, 600, 700) are font WEIGHTS: 400=normal, 700=bold
+    The "ital" part loads the italic (slanted) style of the font
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ===================== SLIDER CSS ===================== -->
+  <!--
+    This loads the CSS styles for "LightSlider" — a plugin that
+    makes the sliding image carousel (hero banner) work.
+    We load it from a CDN (Content Delivery Network) so we
+    don't need to download or host the file ourselves.
+  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/css/lightslider.min.css">
+
+  <!-- ===================== OUR OWN CSS ===================== -->
+  <!--
+    This links our own custom stylesheet.
+    href="css/style.css" means: look for a folder called "css",
+    then open the file "style.css" inside it.
+    All our color, font, layout rules live in that file.
+  -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- ===================== INLINE STYLES ===================== -->
+  <!--
+    <style> inside <head> is called "internal CSS".
+    It only affects THIS page (unlike style.css which affects all pages).
+    We use it here for the hero slide placeholder designs.
+  -->
+  <style>
+
+    /* -------------------------------------------------------
+       WHAT IS CSS?
+       CSS = Cascading Style Sheets.
+       It controls how HTML LOOKS: colors, sizes, spacing, fonts.
+       Format:  selector { property: value; }
+       Example: h1 { color: red; }
+    ------------------------------------------------------- */
+
+    /* -------------------------------------------------------
+       UNITS EXPLAINED (beginner guide):
+
+       px  → pixels. Fixed size. 16px is always 16 pixels.
+              Good for: borders, small fixed sizes.
+
+       rem → relative to the ROOT font size (usually 16px).
+              1rem = 16px, 2rem = 32px.
+              Good for: font sizes, padding, margins.
+              Best choice for most sizing — scales nicely.
+
+       em  → relative to the PARENT element's font size.
+              If parent font-size is 20px, then 1em = 20px.
+              Can get confusing when nested. Prefer rem.
+
+       %   → percentage of the PARENT element.
+              width: 50% means "half the width of the container".
+
+       vw  → viewport width. 1vw = 1% of the screen width.
+              100vw = full screen width.
+              Good for: full-width layouts, hero sections.
+
+       vh  → viewport height. 1vh = 1% of the screen height.
+              100vh = full screen height.
+              Good for: full-screen sections, hero banners.
+
+       clamp(min, preferred, max)
+           → lets a value GROW and SHRINK between a min and max.
+              Example: clamp(1.8rem, 4.5vw, 3.6rem)
+              → at least 1.8rem, grows with screen width (4.5vw),
+                never bigger than 3.6rem.
+              Great for responsive font sizes!
+    ------------------------------------------------------- */
+
+    /* -------------------------------------------------------
+       CSS VARIABLES (Custom Properties):
+       Defined with -- prefix inside :root {}
+       Example: --accent: orange;
+       Then used anywhere as: color: var(--accent);
+       This means you change ONE place and it updates everywhere!
+       These variables are defined in style.css (our main file).
+    ------------------------------------------------------- */
+
+    /* ----- SLIDE PLACEHOLDER CARD ----- */
+    .slide-placeholder {
+      /*
+        .slide-placeholder = any element with class="slide-placeholder"
+        The dot (.) means CLASS selector.
+      */
+
+      width: 100%;
+      /*
+        width: 100% → stretch to fill the full width of the parent.
+        This makes the slide go edge to edge.
+      */
+
+      aspect-ratio: 16 / 5;
+      /*
+        aspect-ratio keeps width and height in proportion.
+        16/5 means for every 16 units wide, it is 5 units tall.
+        Like a wide cinema banner. No need to set a fixed height!
+      */
+
+      display: flex;
+      /*
+        display: flex turns this into a "Flexbox container".
+        Flexbox is a layout system that makes it easy to
+        align and position children side by side or centered.
+      */
+
+      align-items: center;
+      /*
+        Centers children VERTICALLY (up-down) inside the flex container.
+      */
+
+      justify-content: center;
+      /*
+        Centers children HORIZONTALLY (left-right) inside the flex container.
+      */
+
+      flex-direction: column;
+      /*
+        By default flex puts items side by side (row).
+        column = stack them top to bottom instead.
+      */
+
+      gap: 12px;
+      /*
+        gap adds space BETWEEN flex children.
+        12px of breathing room between stacked items.
+        Much easier than adding margin to each child individually.
+      */
+
+      background: linear-gradient(135deg, var(--dark-bg) 0%, #2a1a10 100%);
+      /*
+        linear-gradient creates a smooth color transition.
+        135deg = diagonal direction (top-left to bottom-right).
+        var(--dark-bg) = our CSS variable for dark background color.
+        0% = where the first color starts.
+        #2a1a10 = a dark brownish color (hex code).
+        100% = where the second color ends.
+      */
+
+      position: relative;
+      /*
+        position: relative lets child elements use position: absolute
+        relative to THIS box (not the whole page).
+        Needed so our ::before overlay sits inside this card.
+      */
+
+      overflow: hidden;
+      /*
+        overflow: hidden clips anything that sticks out beyond the edges.
+        Like cropping a photo to fit a frame.
+      */
+    }
+
+    /* ----- GLOWING OVERLAY ON THE SLIDE ----- */
+    .slide-placeholder::before {
+      /*
+        ::before is a PSEUDO-ELEMENT.
+        It creates a virtual extra element BEFORE the content.
+        It must have content: "" to appear, even if content is empty.
+        We use it here to add a decorative glow effect.
+      */
+
+      content: "";
+      /* Required for ::before to show. Even an empty string works. */
+
+      position: absolute;
+      /*
+        absolute = take this element OUT of normal flow and
+        position it relative to the nearest "position: relative" parent.
+        Here that parent is .slide-placeholder.
+      */
+
+      inset: 0;
+      /*
+        inset: 0 is shorthand for:
+          top: 0; right: 0; bottom: 0; left: 0;
+        This makes the overlay cover the ENTIRE parent box.
+      */
+
+      background: radial-gradient(ellipse at 40% 50%, rgba(192, 98, 58, .25) 0%, transparent 60%);
+      /*
+        radial-gradient = circular/oval gradient (unlike linear which is straight).
+        ellipse at 40% 50% = center of the glow is 40% from left, 50% from top.
+        rgba(192, 98, 58, .25) = an orange-brown color at 25% opacity.
+          rgba = Red, Green, Blue, Alpha (transparency). Alpha 0=invisible, 1=solid.
+        transparent = fades to nothing by 60%.
+      */
+    }
+
+    /* ----- TEXT WRAPPER INSIDE SLIDE ----- */
+    .slide-placeholder .slide-text {
+      /*
+        Selects elements with class="slide-text" that are
+        INSIDE an element with class="slide-placeholder".
+        The space between them means "child/descendant".
+      */
+
+      position: relative;
+      /*
+        Needed to make this appear ON TOP of the ::before overlay.
+        Without this, the glow overlay (which is absolute) would cover the text.
+      */
+
+      text-align: center;
+      /* Centers all text inside this box. */
+    }
+
+    /* ----- SMALL LABEL ABOVE THE HEADING ----- */
+    .slide-placeholder .slide-tag {
+      font-size: 0.7rem;
+      /*
+        0.7rem = 70% of the root font size (usually 16px) = about 11.2px.
+        Smaller than normal text — used for labels.
+      */
+
+      font-weight: 600;
+      /* 600 = semi-bold. Not as heavy as 700 (bold) but stronger than 400 (normal). */
+
+      letter-spacing: 0.22em;
+      /*
+        Adds 0.22em of space BETWEEN each letter.
+        em here is relative to this element's own font size.
+        Creates that "spaced out" uppercase label look.
+      */
+
+      text-transform: uppercase;
+      /* Converts text to ALL CAPS automatically, even if HTML is lowercase. */
+
+      color: var(--accent);
+      /* Uses our CSS variable for the accent color (defined in style.css). */
+
+      display: block;
+      /*
+        By default, <span> is "inline" — it sits inline with text.
+        display: block makes it take up a full line, like a <div> or <p>.
+      */
+
+      margin-bottom: 10px;
+      /*
+        Adds 10px of space BELOW this element (between it and the heading).
+        margin = outside space. padding = inside space.
+      */
+    }
+
+    /* ----- MAIN HEADING INSIDE SLIDE ----- */
+    .slide-placeholder h2 {
+      /*
+        Selects all <h2> elements inside .slide-placeholder.
+      */
+
+      font-family: "Cormorant Garamond", serif;
+      /*
+        Sets the font to our imported Google Font.
+        "serif" is the fallback — if the font doesn't load,
+        the browser uses any available serif font.
+      */
+
+      font-size: clamp(1.8rem, 4.5vw, 3.6rem);
+      /*
+        clamp(minimum, preferred, maximum):
+        - Minimum: 1.8rem (28.8px) — never smaller than this
+        - Preferred: 4.5vw — grows/shrinks with viewport width
+        - Maximum: 3.6rem (57.6px) — never bigger than this
+        On a narrow phone: shows ~28px. On a wide desktop: shows ~57px.
+        This is RESPONSIVE typography — one rule works on all screens!
+      */
+
+      font-weight: 700;
+      /* 700 = bold. */
+
+      color: #fff;
+      /* #fff = white. Short for #ffffff. */
+
+      line-height: 1.1;
+      /*
+        line-height controls spacing between lines of text.
+        1.1 = 110% of the font size. Keeps multi-line headings tight.
+        No unit needed — it's a multiplier.
+      */
+    }
+
+    /* ----- SUBTITLE BELOW HEADING ----- */
+    .slide-placeholder .slide-sub {
+      display: block;
+      /* Makes this <span> act like a block, starting on a new line. */
+
+      color: #8a8078;
+      /* A muted brownish-grey color in hex format. */
+
+      font-size: 0.9rem;
+      /* Slightly smaller than normal (0.9 × 16px = 14.4px). */
+
+      margin-top: 8px;
+      /* 8px of space ABOVE this element. */
+    }
+
+    /* ----- CTA (Call to Action) BUTTON ON SLIDE ----- */
+    .slide-cta {
+      position: relative;
+      /* Ensures this button stacks above the ::before overlay. */
+
+      display: inline-block;
+      /*
+        inline-block = sits inline with text BUT can have width/height/padding.
+        Needed because <a> tags are inline by default and don't respond
+        well to padding without display: inline-block or block.
+      */
+
+      margin-top: 20px;
+      /* 20px space above the button. */
+
+      background: var(--accent);
+      /* Button background uses our accent color variable. */
+
+      color: #fff;
+      /* White text on the button. */
+
+      padding: 11px 30px;
+      /*
+        padding shorthand: top/bottom = 11px, left/right = 30px.
+        Padding is INSIDE space — makes the button bigger without affecting layout.
+      */
+
+      border-radius: 4px;
+      /*
+        Rounds the corners of the button by 4px.
+        0 = sharp square corners. 50% = pill shape.
+      */
+
+      font-size: 0.8rem;
+      /* Small font for the button label. */
+
+      font-weight: 700;
+      /* Bold text. */
+
+      letter-spacing: 0.1em;
+      /* Slightly spaced-out letters for a polished look. */
+
+      text-transform: uppercase;
+      /* ALL CAPS. */
+
+      text-decoration: none;
+      /*
+        <a> tags have an underline by default. This removes it.
+        We're styling this link to LOOK like a button.
+      */
+
+      transition: background 0.25s;
+      /*
+        transition = smooth animation when a property changes.
+        background 0.25s = the background color smoothly changes over 0.25 seconds.
+        Without this, hovering would cause an instant color snap.
+      */
+    }
+
+    .slide-cta:hover {
+      /*
+        :hover = styles that apply when the user's mouse is over this element.
+      */
+      background: var(--accent-lt);
+      /* Switches to a lighter accent color on hover (defined in style.css). */
+    }
+
+  </style>
+  <!-- End of internal <style> block -->
+
+</head>
+<!-- End of <head> -->
+
+<body>
+<!--
+  <body> is the VISIBLE section of the page.
+  Everything the user actually sees goes inside <body>.
+-->
+
+  <!-- =====================================================================
+       SECTION 1: HEADER
+       The top bar of the website — contains logo and search box.
+       <header> is a semantic HTML5 tag meaning "this is a header area".
+       Semantic tags help search engines and screen readers understand
+       the structure of your page.
+  ====================================================================== -->
+  <header class="main-header">
+    <!--
+      class="main-header" connects this element to CSS rules
+      in style.css that start with .main-header { ... }
+    -->
+
+    <div class="header-inner">
+      <!--
+        <div> is a generic container — no special meaning, just a box.
+        We use divs to GROUP elements for styling purposes.
+        class="header-inner" applies layout styles (like centering content).
+      -->
+
+      <!-- LOGO AREA -->
+      <div class="logo-holder">
+        <a href="index.html" class="logo-text">
+          <!--
+            <a href="..."> creates a HYPERLINK.
+            href="index.html" → clicking this goes to the home page.
+            Wrapping the logo in a link is common — clicking the logo
+            brings users back to the homepage.
+          -->
+          Clothing<span>Co.</span>
+          <!--
+            <span> is an inline container — no visual change by default.
+            We wrap "Co." in a <span> so we can style just that part
+            differently (e.g., a different color) in CSS.
+          -->
+        </a>
+      </div>
+
+      <!-- SEARCH BOX AREA -->
+      <div class="search-holder">
+        <form method="get" action="#">
+          <!--
+            <form> groups input fields together.
+            method="get" = data is sent in the URL (visible in address bar).
+            action="#" = right now it goes nowhere (# is a placeholder).
+            In a real site, action would point to a search results page.
+          -->
+
+          <input type="search" name="s" placeholder="Search products…">
+          <!--
+            <input> creates a text field.
+            type="search" = it's a search field (may show an X to clear on mobile).
+            name="s" = the input's name used when submitting the form.
+            placeholder="..." = grey hint text shown when the field is empty.
+          -->
+
+          <button type="submit">Search</button>
+          <!--
+            type="submit" = clicking this button SUBMITS the form.
+            The text "Search" appears inside the button.
+          -->
+        </form>
+      </div>
+
+    </div>
+    <!-- End of .header-inner -->
+
+  </header>
+  <!-- End of <header> -->
+
+
+  <!-- =====================================================================
+       SECTION 2: NAVIGATION MENU
+       The horizontal menu bar with page links.
+       <nav> is a semantic HTML5 tag — tells browsers "this is navigation".
+  ====================================================================== -->
+  <nav class="main-menu">
+    <div class="nav-inner">
+
+      <ul>
+        <!--
+          <ul> = Unordered List — bullet-point list (bullets hidden with CSS).
+          Each <li> = List Item — one menu item.
+          <a> inside each <li> = the clickable link.
+        -->
+
+        <li><a href="index.html" class="active">Home</a></li>
+        <!--
+          class="active" marks this as the CURRENT page.
+          CSS can then highlight it differently (e.g., underline or color).
+        -->
+
+        <li>
+          <a href="services.html">Services</a>
+          <!--
+            This menu item has a DROPDOWN sub-menu below it.
+            The dropdown is another <ul> nested inside this <li>.
+            CSS in style.css hides it and shows it on hover.
+          -->
+          <ul class="drop">
+            <!-- class="drop" = the dropdown sub-menu -->
+            <li><a href="services.html">Custom Tailoring</a></li>
+            <li><a href="services.html">Alterations</a></li>
+            <li><a href="services.html">Bridal Wear</a></li>
+          </ul>
+        </li>
+
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+    </div>
+    <!-- End of .nav-inner -->
+  </nav>
+  <!-- End of <nav> -->
+
+
+  <!-- =====================================================================
+       SECTION 3: HERO SLIDER (THE BIG BANNER AT THE TOP)
+       This is an image/content carousel — it cycles through slides automatically.
+       It uses a JavaScript plugin called "LightSlider" to work.
+       The plugin is activated at the bottom of the page in the <script> section.
+  ====================================================================== -->
+  <section class="hero-slider">
+    <!--
+      <section> is a semantic HTML5 tag — a meaningful chunk of page content.
+      Use <section> for major page areas. Use <div> for small groupings.
+    -->
+
+    <ul id="adaptive">
+      <!--
+        id="adaptive" = a UNIQUE identifier. Only ONE element on the page
+        should have a given id. IDs are targeted in CSS with # and in
+        JavaScript with getElementById() or the # selector.
+        The LightSlider JavaScript plugin targets this id to make it a slider.
+      -->
+
+      <!-- ---- SLIDE 1 ---- -->
+      <li>
+        <div class="slide-placeholder">
+          <!--
+            In a real project, this would be a background image.
+            We're using a CSS gradient placeholder instead.
+          -->
+          <div class="slide-text">
+            <span class="slide-tag">New Collection 2026</span>
+            <h2>Wear What<br>Tells Your Story</h2>
+            <!--
+              <br> = line break. Forces the text onto a new line.
+              Used inside headings to control where the text breaks.
+            -->
+            <span class="slide-sub">Handcrafted garments for every occasion</span>
+            <a href="products.html" class="slide-cta">Shop Now</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- ---- SLIDE 2 ---- -->
+      <li>
+        <div class="slide-placeholder" style="background: linear-gradient(135deg, #12100e 0%, #1e2a1a 100%)">
+          <!--
+            style="..." = INLINE CSS. Styles written directly on an element.
+            Use sparingly — it's harder to maintain than using classes.
+            Here it overrides the background to create a different dark green look.
+            #12100e = very dark brownish-black
+            #1e2a1a = very dark green
+          -->
+          <div class="slide-text">
+            <span class="slide-tag">Expert Tailoring</span>
+            <h2>Fitted to<br>Perfection</h2>
+            <span class="slide-sub">Custom alterations &amp; bespoke designs</span>
+            <!--
+              &amp; = HTML entity for the & character.
+              You must write & as &amp; in HTML to avoid confusing the browser.
+              Other common entities: &lt; for <, &gt; for >, &copy; for ©
+            -->
+            <a href="services.html" class="slide-cta">Our Services</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- ---- SLIDE 3 ---- -->
+      <li>
+        <div class="slide-placeholder" style="background: linear-gradient(135deg, #0e1020 0%, #1a1030 100%)">
+          <!--
+            #0e1020 = very dark navy blue
+            #1a1030 = very dark purple-blue
+          -->
+          <div class="slide-text">
+            <span class="slide-tag">Mumbai, Since 2010</span>
+            <h2>Quality You<br>Can Feel</h2>
+            <span class="slide-sub">Premium fabrics, timeless designs</span>
+            <a href="about.html" class="slide-cta">Our Story</a>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+    <!-- End of slider list -->
+
+  </section>
+  <!-- End of hero slider section -->
+
+
+  <!-- =====================================================================
+       SECTION 4: MAIN CONTENT + SIDEBAR
+       A two-column layout: left = main text, right = sidebar widgets.
+       The layout is handled in style.css using flex or grid.
+  ====================================================================== -->
+  <section class="content-holder">
+
+    <main class="content">
+      <!--
+        <main> is a semantic tag — the PRIMARY content of the page.
+        Each page should only have ONE <main>.
+        Helps search engines know what the page is really about.
+      -->
+
+      <h1>Welcome to ClothingCo.</h1>
+      <!--
+        <h1> = the most important heading on the page.
+        Use ONLY ONE <h1> per page — it tells search engines the page topic.
+        Think of headings like a book outline: h1 > h2 > h3 > h4 ...
+      -->
+
+      <h2>Your style, perfectly crafted.</h2>
+      <!-- <h2> = second-level heading. Less important than h1. -->
+
+      <p>We are Mumbai's premier clothing destination, blending traditional craftsmanship with contemporary design. Every piece we create is a reflection of your personality — tailored precisely to how you want to look and feel.</p>
+      <!-- <p> = paragraph. Each <p> gets its own block of space. -->
+
+      <p>From everyday wear to statement occasion pieces, our skilled artisans work with premium fabrics sourced from across India and beyond. We believe clothing is more than fabric — it is identity, confidence, and expression.</p>
+
+      <p>Visit our studio in Mumbai or reach out online to begin your journey toward a wardrobe that truly fits who you are.</p>
+
+    </main>
+    <!-- End of <main> -->
+
+    <aside class="sidebar">
+      <!--
+        <aside> is a semantic tag for content that is related to the main content
+        but not essential — like a sidebar, links, or extra info.
+      -->
+
+      <div class="widget">
+        <!-- A "widget" is a small self-contained content block in the sidebar. -->
+        <h3>Follow Us</h3>
+        <ul>
+          <!-- A list of social media links. Bullets are hidden via CSS. -->
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Pinterest</a></li>
+          <!--
+            href="#" = a placeholder link that goes nowhere.
+            Replace # with real URLs in a real project.
+          -->
+        </ul>
+      </div>
+
+    </aside>
+    <!-- End of <aside> -->
+
+  </section>
+  <!-- End of content + sidebar section -->
+
+
+  <!-- =====================================================================
+       SECTION 5: FEATURED SERVICES STRIP
+       Three cards showcasing key services.
+       Uses inline style for background color override — see note below.
+  ====================================================================== -->
+  <section style="padding: 64px 0; background: #fff; border-top: 1px solid var(--border);">
+    <!--
+      Inline style breakdown:
+      - padding: 64px 0  → 64px top/bottom padding, 0 left/right
+                           (shorthand: top/bottom then left/right)
+      - background: #fff → white background (#fff = #ffffff = white)
+      - border-top: 1px solid var(--border)
+                         → a 1px-thick solid line at the TOP of this section
+                           using our border color variable
+    -->
+
+    <div class="page-wrap">
+      <!--
+        .page-wrap = a centering container.
+        Usually has a max-width and auto left/right margins in style.css.
+        Prevents content from stretching too wide on large screens.
+      -->
+
+      <!-- Section heading area -->
+      <div class="section-head">
+        <span class="eyebrow">What We Do</span>
+        <!--
+          "eyebrow" = a small label above the main heading.
+          Named because it sits above the heading like an eyebrow above an eye.
+        -->
+        <h2>Our Popular Services</h2>
+        <div class="divider"></div>
+        <!--
+          .divider is usually a decorative horizontal line under the heading.
+          Styled in style.css (likely a short colored bar).
+        -->
+      </div>
+
+      <!-- Three service cards in a grid -->
+      <div class="services-grid">
+        <!--
+          .services-grid uses CSS Grid or Flexbox (in style.css) to
+          display the three cards side by side on wide screens,
+          and stack them vertically on small screens.
+        -->
+
+        <!-- Service Card 1 -->
+        <article class="service-card">
+          <!--
+            <article> = self-contained piece of content that makes sense on its own.
+            Semantic choice: each service card is an "article" about a service.
+          -->
+          <div class="service-icon">✂️</div>
+          <!-- An emoji used as a simple icon. No image file needed! -->
+          <h3>Custom Tailoring</h3>
+          <p>Perfectly fitted garments crafted to your exact measurements and personal style.</p>
+          <a href="services.html" class="read-more">Learn More</a>
+          <!-- .read-more is styled as a text link or small button in style.css -->
+        </article>
+
+        <!-- Service Card 2 -->
+        <article class="service-card">
+          <div class="service-icon">🧵</div>
+          <h3>Alterations &amp; Repairs</h3>
+          <!-- &amp; = the & character as an HTML entity -->
+          <p>Give your favourite clothes a new lease of life with expert alterations.</p>
+          <a href="services.html" class="read-more">Learn More</a>
+        </article>
+
+        <!-- Service Card 3 -->
+        <article class="service-card">
+          <div class="service-icon">🚚</div>
+          <h3>Home Pickup &amp; Delivery</h3>
+          <p>Convenient doorstep collection and delivery — all across Mumbai.</p>
+          <a href="contact.html" class="read-more">Book Now</a>
+        </article>
+
+      </div>
+      <!-- End of .services-grid -->
+
+    </div>
+    <!-- End of .page-wrap -->
+
+  </section>
+  <!-- End of featured services section -->
+
+
+  <!-- =====================================================================
+       SECTION 6: CALL TO ACTION (CTA) STRIP
+       A bold highlighted section encouraging the user to take action.
+       CTA = Call To Action — a button or link that prompts a specific action.
+  ====================================================================== -->
+  <section class="cta-strip">
+    <div class="page-wrap">
+      <h2>Ready for a Fitting?</h2>
+      <p>Walk in or book online — we'd love to hear about your next piece.</p>
+      <a href="contact.html" class="cta-btn">Get in Touch</a>
+      <!-- .cta-btn is styled as a large prominent button in style.css -->
+    </div>
+  </section>
+  <!-- End of CTA section -->
+
+
+  <!-- =====================================================================
+       SECTION 7: FOOTER WIDGETS
+       The big bottom section of the page with multiple info columns.
+       Often contains: brand info, sitemap, links, contact details.
+  ====================================================================== -->
+  <section class="footer-widgets">
+    <div class="page-wrap">
+
+      <div class="footer-grid">
+        <!--
+          .footer-grid displays the 4 columns side by side using
+          CSS Grid or Flexbox (defined in style.css).
+        -->
+
+        <!-- Footer Column 1: Brand Info -->
+        <div class="footer-widget">
+          <div class="footer-brand">Clothing<span>Co.</span></div>
+          <address class="fw-desc">Mumbai, Maharashtra, India</address>
+          <!--
+            <address> = semantic tag for contact/location information.
+            It signals to search engines: "this is an address."
+            It doesn't have to be a mailing address — it can be any contact info.
+          -->
+        </div>
+
+        <!-- Footer Column 2: Sitemap Links -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Sitemap</h4>
+          <!-- <h4> = fourth-level heading. Smaller/less important than h3. -->
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer Column 3: Quick Links -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Quick Links</h4>
+          <ul>
+            <li><a href="services.html">Custom Tailoring</a></li>
+            <li><a href="services.html">Alterations</a></li>
+            <li><a href="products.html">New Arrivals</a></li>
+            <li><a href="contact.html">Book a Fitting</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer Column 4: Legal & Info Links -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Information</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Support</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+
+      </div>
+      <!-- End of .footer-grid -->
+
+    </div>
+    <!-- End of .page-wrap -->
+
+  </section>
+  <!-- End of footer widgets section -->
+
+
+  <!-- =====================================================================
+       SECTION 8: FOOTER BAR (bottom copyright line)
+       The very last strip at the bottom — just a copyright notice.
+       <footer> is the semantic tag for page footer content.
+  ====================================================================== -->
+  <footer class="footer-bar">
+    <p>Copyright &copy; 2026 ClothingCo. All rights reserved.</p>
+    <!--
+      &copy; = the copyright symbol © as an HTML entity.
+      You could also type © directly, but &copy; is safer
+      and works in all encodings.
+    -->
+  </footer>
+  <!-- End of <footer> -->
+
+
+  <!-- =====================================================================
+       JAVASCRIPT SECTION
+       Scripts go at the VERY END of <body> — not in <head>.
+       Reason: HTML loads top to bottom. If scripts are in <head>,
+       they run before the page elements exist, which causes errors.
+       Loading scripts last means all HTML is ready before JS runs.
+  ====================================================================== -->
+
+  <!-- Load jQuery — a popular JavaScript library that simplifies JS code -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!--
+    jQuery lets us write shorter, simpler JavaScript.
+    For example: instead of document.getElementById("adaptive")
+    we can write: $("#adaptive")
+    The $ is jQuery's shortcut function.
+    .min.js = "minified" — all whitespace removed to make the file smaller.
+  -->
+
+  <!-- Load LightSlider — the plugin that powers the hero carousel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/js/lightslider.min.js"></script>
+  <!--
+    This must be loaded AFTER jQuery (above) because LightSlider
+    depends on jQuery to work. Order matters!
+  -->
+
+  <!-- Our custom JavaScript to activate the slider -->
+  <script>
+    /*
+      JavaScript comments use // for single lines or /* ... * / for blocks.
+      (CSS uses /* ... * / for all comments.)
+    */
+
+    $(document).ready(function() {
+      /*
+        $(document).ready(...) = "Wait until the whole page has loaded,
+        THEN run this code."
+        This ensures all HTML elements exist before we try to use them.
+        $ = jQuery shortcut.
+        document = the whole web page.
+        .ready(function() {...}) = run the function() when page is ready.
+      */
+
+      $('#adaptive').lightSlider({
+        /*
+          $('#adaptive') = select the element with id="adaptive"
+          (that's our <ul> slider).
+          .lightSlider({...}) = activate the LightSlider plugin on it,
+          passing in settings as a JavaScript OBJECT (key: value pairs).
+        */
+
+        adaptiveHeight: true,
+        /*
+          adaptiveHeight: true = the slider height adjusts automatically
+          to match the height of each slide. Prevents empty space.
+        */
+
+        item: 1,
+        /* Show 1 slide at a time (not a multi-item carousel). */
+
+        slideMargin: 0,
+        /* 0 pixels of space between slides. */
+
+        loop: true,
+        /* loop: true = after the last slide, go back to the first. */
+
+        auto: true,
+        /* auto: true = slides change automatically without user clicking. */
+
+        pause: 4000,
+        /* Wait 4000 milliseconds (= 4 seconds) before switching slides. */
+
+        speed: 600
+        /* The slide transition animation takes 600ms (0.6 seconds). */
+
+      }); /* End of lightSlider settings */
+
+    }); /* End of document.ready */
+  </script>
+
+</body>
+<!--
+  Closing </body> — everything visible on the page is above this line.
+-->
+
+</html>
+<!--
+  Closing </html> — this must be the very last line in your file.
+  Every opening tag needs a matching closing tag (with the slash).
+  <html> opens at the top, </html> closes at the bottom.
+-->

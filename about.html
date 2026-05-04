@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<!--
+  DOCTYPE = Document Type Declaration.
+  Always the FIRST line of every HTML file.
+  Tells the browser: "This is a modern HTML5 page."
+  Without it, browsers go into "quirks mode" and may display things incorrectly.
+-->
+
+<html lang="en">
+<!--
+  <html> = the ROOT element. It wraps the ENTIRE page.
+  Everything on the page must be inside this tag.
+  lang="en" = tells browsers, screen readers, and search engines
+              that the page content is in English.
+-->
+
+<head>
+<!--
+  <head> = the INVISIBLE settings area of the page.
+  Nothing inside <head> appears on screen directly.
+  It contains: page title, font links, CSS links, and meta settings.
+-->
+
+  <meta charset="UTF-8">
+  <!--
+    charset = "character set". UTF-8 supports ALL characters:
+    English, Hindi, emojis, symbols like © ✓ ✂️ — everything.
+    Without this, special characters may appear as strange symbols.
+  -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    Makes the page work correctly on MOBILE PHONES.
+    - width=device-width  → use the phone's actual screen width
+    - initial-scale=1.0   → start at normal zoom (don't zoom in or out)
+    Without this line, mobile browsers would shrink the desktop layout
+    to fit the screen, making text very tiny.
+  -->
+
+  <title>About Us — ClothingCo.</title>
+  <!--
+    <title> = the text shown on the browser TAB.
+    Also shown by Google as the clickable headline in search results.
+    Each page should have a unique, descriptive title.
+  -->
+
+  <!-- ── GOOGLE FONTS: CONNECTION SETUP ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!--
+    rel="preconnect" = tells the browser: "Start connecting to this
+    server early, even before you need the fonts."
+    This speeds up font loading because the connection is ready
+    by the time the actual font file is requested.
+    Two servers are needed: fonts.googleapis.com (font info)
+    and fonts.gstatic.com (the actual font files).
+  -->
+
+  <!-- ── GOOGLE FONTS: ACTUAL FONT FILES ── -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!--
+    This loads TWO fonts from Google:
+    1. Cormorant Garamond → an elegant, classic serif font
+       used for headings and the logo.
+       ital = also load the italic (slanted) version
+       wght@0,400;0,600;0,700;1,400 = load these weights:
+         0,400 = normal, regular weight
+         0,600 = normal, semi-bold
+         0,700 = normal, bold
+         1,400 = italic, regular weight
+
+    2. DM Sans → a clean, modern sans-serif font
+       used for body text, navigation, buttons.
+       wght@400;500;600 = regular, medium, semi-bold
+
+    display=swap → show a fallback font immediately while the
+    Google font loads. Prevents a blank page during load.
+  -->
+
+  <!-- ── OUR OWN CSS FILE ── -->
+  <link rel="stylesheet" href="css/style.css">
+  <!--
+    rel="stylesheet" = this link is a CSS stylesheet.
+    href="css/style.css" = the path to our CSS file:
+      - "css/" = look inside a folder called "css"
+      - "style.css" = open the file named "style.css" inside it
+    This file contains ALL the visual styling: colors, layouts,
+    fonts, spacing, hover effects, responsive rules, etc.
+    It is shared across ALL pages of the website.
+  -->
+
+</head>
+<!-- End of <head> — everything below this will be visible on screen -->
+
+<body>
+<!--
+  <body> = the VISIBLE part of the page.
+  Everything the user actually sees must be inside <body>.
+  The browser renders everything in <body> on screen.
+-->
+
+
+  <!-- ====================================================================
+       SECTION 1: HEADER
+       The sticky top bar containing the logo and search box.
+
+       KEY CONCEPTS HERE:
+       - <header> is a SEMANTIC tag (tells browsers "this is a header")
+       - position: sticky in CSS makes it stick to the top when scrolling
+       - Flexbox in CSS makes logo and search sit side by side
+  ==================================================================== -->
+  <header class="main-header">
+  <!--
+    <header> = a semantic HTML5 element for the top of the page.
+    class="main-header" connects this to .main-header CSS rules
+    in style.css (background color, sticky positioning, border, etc.)
+  -->
+
+    <div class="header-inner">
+    <!--
+      <div> = a generic box/container. No semantic meaning — just groups things.
+      class="header-inner" = applies the flex layout that puts logo
+      on the LEFT and search on the RIGHT with space between them.
+    -->
+
+      <!-- LOGO -->
+      <div class="logo-holder">
+        <a href="index.html" class="logo-text">
+        <!--
+          <a href="index.html"> = a clickable link to the home page.
+          Wrapping the logo in a link is standard practice —
+          users expect clicking the logo to return them to the homepage.
+          class="logo-text" = applies font, size, and color to the logo.
+        -->
+          Clothing<span>Co.</span>
+          <!--
+            The text "Clothing" and "Co." are in the same link,
+            but "Co." is wrapped in <span> so we can color it
+            differently (terracotta) in CSS using .logo-text span { }
+          -->
+        </a>
+      </div>
+
+      <!-- SEARCH BOX -->
+      <div class="search-holder">
+        <form method="get">
+        <!--
+          <form> = groups related input elements together.
+          method="get" = when submitted, the search term appears in the URL.
+            Example: yoursite.com?s=shirts
+          Note: action attribute is missing here (unlike index.html).
+          In a real project, add action="search-results.html" or similar.
+        -->
+          <input type="search" name="s" placeholder="Search products…">
+          <!--
+            type="search" = a text field styled for search input.
+              On mobile, may show a search keyboard.
+              May show an × button to clear the text.
+            name="s" = this is the field's name when the form submits.
+              The URL becomes: ?s=whatever+they+typed
+            placeholder="Search products…" = hint text shown
+              when the field is empty. Disappears when typing starts.
+          -->
+
+          <button type="submit">Search</button>
+          <!--
+            type="submit" = this button submits the form when clicked.
+            "Search" = the text shown on the button.
+          -->
+        </form>
+      </div>
+
+    </div>
+    <!-- End of .header-inner -->
+
+  </header>
+  <!-- End of <header> -->
+
+
+  <!-- ====================================================================
+       SECTION 2: NAVIGATION MENU
+       The dark horizontal bar with links to all pages.
+
+       KEY CONCEPTS HERE:
+       - <nav> is a semantic tag for navigation
+       - Nested <ul> inside a <li> creates a DROPDOWN submenu
+       - class="active" highlights the current page link
+  ==================================================================== -->
+  <nav class="main-menu">
+  <!--
+    <nav> = semantic HTML5 tag meaning "this is navigation".
+    Helps screen readers and search engines identify menu areas.
+    class="main-menu" = applies dark background, terracotta bottom border,
+    and link styling from style.css.
+  -->
+
+    <div class="nav-inner">
+    <!-- Centers the nav links within the page width. -->
+
+      <ul>
+      <!--
+        <ul> = Unordered List. Normally shows bullet points.
+        CSS removes the bullets (list-style: none) and
+        makes items sit side by side (display: flex).
+      -->
+
+        <!-- HOME link — no active class because we're on the About page -->
+        <li><a href="index.html">Home</a></li>
+
+        <!-- SERVICES link WITH a dropdown submenu -->
+        <li>
+          <a href="services.html">Services</a>
+          <!--
+            This <li> contains BOTH the "Services" link AND
+            a nested <ul> (the dropdown). CSS shows the nested
+            <ul> when the user hovers over this <li>.
+          -->
+          <ul class="drop">
+          <!--
+            class="drop" = the dropdown submenu.
+            CSS hides it by default (display: none)
+            and shows it on hover (.main-menu ul li:hover .drop).
+          -->
+            <li><a href="services.html">Custom Tailoring</a></li>
+            <li><a href="services.html">Alterations</a></li>
+            <li><a href="services.html">Bridal Wear</a></li>
+          </ul>
+        </li>
+
+        <li><a href="products.html">Products</a></li>
+
+        <!-- ABOUT link — has class="active" because this IS the about page -->
+        <li><a href="about.html" class="active">About</a></li>
+        <!--
+          class="active" = marks this as the current page.
+          CSS gives active links a white color + terracotta background
+          so users can see which page they are on.
+        -->
+
+        <li><a href="contact.html">Contact</a></li>
+
+      </ul>
+
+    </div>
+    <!-- End of .nav-inner -->
+
+  </nav>
+  <!-- End of <nav> -->
+
+
+  <!-- ====================================================================
+       SECTION 3: PAGE HERO BANNER
+       The large dark banner at the top of the page with the title.
+       This is NOT a slider — it's a static banner for inner pages.
+
+       KEY CONCEPTS HERE:
+       - <section> is a semantic tag for a meaningful page chunk
+       - .page-hero styles come from style.css (dark bg, centered text, glow)
+       - .eyebrow is a small label above the heading (like "Our Story")
+  ==================================================================== -->
+  <section class="page-hero">
+  <!--
+    <section> = semantic HTML5 tag for a self-contained part of the page.
+    Use <section> for major areas. Use <div> for small groupings.
+    class="page-hero" = applies the dark background, padding, centered text,
+    and radial glow overlay from style.css.
+  -->
+
+    <div class="page-wrap">
+    <!--
+      .page-wrap = a centered container with max-width: 1120px.
+      Prevents text from stretching too wide on large screens.
+      margin: 0 auto in CSS centers it horizontally.
+    -->
+
+      <span class="eyebrow">Our Story</span>
+      <!--
+        <span> = an inline element. No visual effect by default.
+        class="eyebrow" = small, spaced-out, uppercase, terracotta label.
+        Appears ABOVE the main heading like an eyebrow above an eye.
+        "Our Story" gives context before the user reads "About Us".
+      -->
+
+      <h1>About Us</h1>
+      <!--
+        <h1> = the most important heading on the page.
+        Use ONLY ONE <h1> per page — it tells search engines
+        what this page is mainly about.
+        Heading hierarchy: h1 (most important) → h2 → h3 → h4 → h5 → h6
+      -->
+
+      <p>A Mumbai-born clothing studio built on passion, precision, and timeless craft.</p>
+      <!--
+        A short subtitle/description under the main heading.
+        Styled in CSS as muted grey text, centered, with comfortable line height.
+      -->
+
+    </div>
+    <!-- End of .page-wrap -->
+
+  </section>
+  <!-- End of hero banner -->
+
+
+  <!-- ====================================================================
+       SECTION 4: MAIN ABOUT CONTENT
+       The main body of the about page. Contains:
+       - Left column: story text + stats
+       - Right column: visual/image placeholder
+       - Values section below the grid
+
+       KEY CONCEPTS HERE:
+       - CSS Grid creates the two-column layout (.about-grid)
+       - Inline styles (style="...") override CSS for one-off tweaks
+       - <address> is a semantic tag for location/contact info
+  ==================================================================== -->
+  <section class="about-section">
+  <!--
+    class="about-section" = applies padding (72px top/bottom) and
+    cream background from style.css.
+  -->
+
+    <div class="page-wrap">
+
+      <!-- ── TWO-COLUMN GRID: TEXT (left) + IMAGE (right) ── -->
+      <div class="about-grid">
+      <!--
+        class="about-grid" = a CSS Grid layout defined in style.css:
+          grid-template-columns: 1fr 1fr; (two equal columns)
+          gap: 60px; (wide gap for an editorial, spacious feel)
+          align-items: start; (columns align at the top, not stretched)
+        On tablet (≤960px), it switches to 1 column (stacked).
+      -->
+
+        <!-- ── LEFT COLUMN: TEXT CONTENT ── -->
+        <div class="about-text">
+
+          <h1>Crafting Stories,<br>One Garment at a Time</h1>
+          <!--
+            <br> = line break. Forces text to the next line.
+            Without <br>, "Crafting Stories, One Garment at a Time"
+            would all be on one line. With it, we control where it breaks.
+            Used in headings to create a visually balanced layout.
+          -->
+
+          <p class="subtitle">Mumbai's trusted tailoring studio since 2010</p>
+          <!--
+            class="subtitle" applies italic, terracotta colored styling
+            from style.css (.about-text .subtitle { ... })
+            A <p> with a class — perfectly valid! Classes can go on any element.
+          -->
+
+          <p>ClothingCo. was founded in the heart of Mumbai with a simple belief: every person deserves clothing that fits them perfectly — not just in size, but in spirit. What began as a small tailoring studio has grown into a full-service clothing destination trusted by thousands across the city.</p>
+          <!--
+            Regular <p> tags for body paragraphs.
+            CSS styles these with muted color, 1.85 line height,
+            and small font size for comfortable reading.
+          -->
+
+          <p>Our team of skilled artisans brings decades of combined experience to every piece they touch. We work with premium fabrics — silks, linens, cottons, and wools — sourced carefully from the finest mills across India and abroad. Each garment is crafted by hand, with careful attention to cut, seam, and finish.</p>
+
+          <p>We believe that when you wear something made truly for you, it changes how you carry yourself. That transformation is what drives everything we do — from the first consultation to the final stitch.</p>
+
+          <!-- ── STATS GRID: 4 SMALL STAT BOXES ── -->
+          <div class="about-stats">
+          <!--
+            class="about-stats" = a 2×2 CSS Grid layout in style.css:
+              grid-template-columns: 1fr 1fr; (two equal columns)
+              gap: 20px; (space between the 4 boxes)
+            Creates a 2-column, 2-row grid of stat boxes.
+          -->
+
+            <div class="stat-box">
+            <!--
+              class="stat-box" = a white card with border and rounded corners.
+              Centered text with a large number and small label.
+            -->
+              <span class="num">15+</span>
+              <!--
+                <span> is inline by default.
+                class="num" = display: block; (makes it full-width, like <p>)
+                Large terracotta font (2.4rem) for the number.
+                display: block is needed so the label below starts on a new line.
+              -->
+              <span class="label">Years in Business</span>
+              <!--
+                class="label" = small, uppercase, muted text under the number.
+              -->
+            </div>
+
+            <div class="stat-box">
+              <span class="num">5K+</span>
+              <span class="label">Happy Customers</span>
+            </div>
+
+            <div class="stat-box">
+              <span class="num">20+</span>
+              <span class="label">Expert Artisans</span>
+            </div>
+
+            <div class="stat-box">
+              <span class="num">100%</span>
+              <span class="label">Handcrafted</span>
+            </div>
+
+          </div>
+          <!-- End of .about-stats -->
+
+        </div>
+        <!-- End of .about-text (left column) -->
+
+
+        <!-- ── RIGHT COLUMN: IMAGE / VISUAL ── -->
+        <div class="about-visual">
+        <!--
+          class="about-visual" = the right column wrapper.
+          On tablet (≤960px), CSS hides this entirely with display: none.
+          This keeps the layout clean on smaller screens.
+        -->
+
+          <div class="about-img-main">
+          <!--
+            class="about-img-main" = a tall portrait-ratio container.
+            In style.css: aspect-ratio: 3/4 (taller than wide, like a portrait photo).
+            Has a dark gradient background as a placeholder.
+            In a real project, put an <img> tag inside here.
+          -->
+
+            <div class="about-img-placeholder">CC.</div>
+            <!--
+              This is a TEXT placeholder shown because we have no real image.
+              In production, replace this <div> with:
+              <img src="images/about-photo.jpg" alt="Our studio">
+              class="about-img-placeholder" = large, dark, centered text.
+            -->
+
+          </div>
+
+        </div>
+        <!-- End of .about-visual (right column) -->
+
+      </div>
+      <!-- End of .about-grid (two-column layout) -->
+
+
+      <!-- ====================================================================
+           VALUES SECTION
+           A list of four company values, each with an emoji icon,
+           a title, and a short description.
+           Uses INLINE STYLES for one-off spacing tweaks.
+      ==================================================================== -->
+      <div class="about-values" style="margin-top: 64px;">
+      <!--
+        class="about-values" = the values section wrapper.
+        style="margin-top: 64px;" = INLINE STYLE.
+
+        INLINE STYLE vs CSS CLASS:
+        - CSS class (in style.css) = reusable, applies to many elements.
+        - Inline style = applies to THIS element ONLY. One-off tweak.
+        - Use inline styles sparingly — they're harder to maintain.
+        Here, 64px of top margin pushes the values section down from the grid.
+      -->
+
+        <!-- Values Section Heading -->
+        <div class="section-head" style="text-align: left; margin-bottom: 32px;">
+        <!--
+          class="section-head" = normally centers text (text-align: center).
+          style="text-align: left;" = OVERRIDES that to left-align here.
+          style="margin-bottom: 32px;" = less space below than the default 52px.
+          Two inline styles on one element — separated by semicolons.
+        -->
+
+          <span class="eyebrow">What Drives Us</span>
+          <!-- Small terracotta label above the heading. -->
+
+          <h2>Our Values</h2>
+          <!-- Section heading styled by .section-head h2 in style.css. -->
+
+          <div class="divider" style="margin: 14px 0 0;"></div>
+          <!--
+            class="divider" = a short 48px-wide terracotta bar under the heading.
+            style="margin: 14px 0 0;" = overrides the default auto left/right margin.
+            The default is: margin: 14px auto 0; (centered).
+            Here we want: margin: 14px 0 0; (left-aligned, no auto).
+            This aligns the divider to the LEFT instead of the center.
+          -->
+
+        </div>
+        <!-- End of .section-head -->
+
+        <!-- ── LIST OF VALUE ITEMS ── -->
+        <div class="values-list">
+        <!--
+          class="values-list" = a flex column layout in style.css.
+          Items stack vertically with 16px gaps between them.
+          display: flex; flex-direction: column; gap: 16px;
+        -->
+
+          <!-- Value Item 1 -->
+          <div class="value-item">
+          <!--
+            class="value-item" = a white card with flex layout:
+            display: flex → icon and text sit SIDE BY SIDE.
+            gap: 16px → space between the emoji icon and the text.
+            align-items: flex-start → icon aligns to the TOP of the text
+              (not centered — important when text is multi-line).
+          -->
+
+            <div class="value-icon">🎯</div>
+            <!--
+              The emoji acts as an icon — no image file needed!
+              class="value-icon" = font-size: 1.4rem and flex-shrink: 0.
+              flex-shrink: 0 = prevents the icon from squishing when
+                the text next to it is long. It always keeps its size.
+            -->
+
+            <div>
+            <!--
+              A plain <div> with no class — just a wrapper for h4 and p.
+              Grouping them in a <div> makes them sit as a block
+              next to the icon in the flex layout.
+            -->
+              <h4>Precision First</h4>
+              <!--
+                <h4> = fourth-level heading. Smaller than h1/h2/h3.
+                Used here for the value title inside a card.
+              -->
+              <p>Every measurement, every cut, every seam is executed with meticulous care. We don't cut corners — we cut fabric.</p>
+            </div>
+
+          </div>
+          <!-- End of value-item 1 -->
+
+          <!-- Value Item 2 -->
+          <div class="value-item">
+            <div class="value-icon">🌿</div>
+            <div>
+              <h4>Sustainable Practice</h4>
+              <p>We source responsibly and minimise waste. Good clothing should be good for the world too.</p>
+            </div>
+          </div>
+
+          <!-- Value Item 3 -->
+          <div class="value-item">
+            <div class="value-icon">🤝</div>
+            <div>
+              <h4>Customer First</h4>
+              <p>Your satisfaction isn't a checkbox — it's the measure of our work. We listen, adapt, and deliver.</p>
+            </div>
+          </div>
+
+          <!-- Value Item 4 -->
+          <div class="value-item">
+            <div class="value-icon">✨</div>
+            <div>
+              <h4>Timeless Craft</h4>
+              <p>Trends come and go. We focus on garments that stand the test of time — in style and in durability.</p>
+            </div>
+          </div>
+
+        </div>
+        <!-- End of .values-list -->
+
+      </div>
+      <!-- End of .about-values -->
+
+    </div>
+    <!-- End of .page-wrap -->
+
+  </section>
+  <!-- End of .about-section -->
+
+
+  <!-- ====================================================================
+       SECTION 5: CTA STRIP
+       A dark full-width band encouraging visitors to get in touch.
+       CTA = Call To Action — a design term for a prompt that
+       encourages the user to do something specific.
+  ==================================================================== -->
+  <section class="cta-strip">
+  <!--
+    class="cta-strip" = dark background (--dark-bg), centered text,
+    a radial glow overlay via ::before pseudo-element, and padding.
+    All defined in style.css.
+  -->
+
+    <div class="page-wrap">
+
+      <h2>Come Visit Our Studio</h2>
+      <!-- Main CTA heading. Styled in large white serif font. -->
+
+      <p>We'd love to meet you and learn about your vision for the perfect wardrobe.</p>
+      <!-- Supporting text in muted grey. -->
+
+      <a href="contact.html" class="cta-btn">Get in Touch</a>
+      <!--
+        <a> = a link, but styled to LOOK like a button.
+        href="contact.html" = clicking it goes to the contact page.
+        class="cta-btn" = large terracotta button with padding,
+        rounded corners, uppercase text, and a hover lift effect.
+        Why use <a> instead of <button>?
+        <button> submits forms. For navigation, <a> is correct.
+      -->
+
+    </div>
+
+  </section>
+  <!-- End of CTA section -->
+
+
+  <!-- ====================================================================
+       SECTION 6: FOOTER WIDGETS
+       The large bottom section with four columns of links.
+       Repeated on every page of the site.
+  ==================================================================== -->
+  <section class="footer-widgets">
+  <!--
+    class="footer-widgets" = very dark background (#141210),
+    64px top padding, and a CSS Grid layout for 4 columns.
+  -->
+
+    <div class="page-wrap">
+
+      <div class="footer-grid">
+      <!--
+        class="footer-grid" = CSS Grid with 4 columns:
+          grid-template-columns: 1.6fr 1fr 1fr 1fr;
+          The first column (brand) is 1.6× wider than the others.
+          gap: 40px → space between columns.
+        On tablet: switches to 2×2 grid.
+        On mobile: switches to 1 column (all stacked).
+      -->
+
+        <!-- Footer Column 1: Brand + Address -->
+        <div class="footer-widget">
+          <div class="footer-brand">Clothing<span>Co.</span></div>
+          <!--
+            Footer logo. <span> wraps "Co." for terracotta coloring.
+            Same pattern as the header logo.
+          -->
+          <address class="fw-desc">Mumbai, Maharashtra, India</address>
+          <!--
+            <address> = semantic HTML tag for contact/location information.
+            It signals to search engines: "this is a real-world address."
+            By default, browsers display <address> in italic.
+            CSS resets this with font-style: normal.
+          -->
+        </div>
+
+        <!-- Footer Column 2: Sitemap (links to all pages) -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Sitemap</h4>
+          <!--
+            <h4> = fourth-level heading. Small and understated.
+            class="fw-title" = white serif font, margin below.
+          -->
+          <ul>
+          <!--
+            <ul> = unordered list. Bullet points removed by CSS (list-style: none).
+            Each <li> is a page link.
+          -->
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer Column 3: Quick Links (specific popular destinations) -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Quick Links</h4>
+          <ul>
+            <li><a href="services.html">Custom Tailoring</a></li>
+            <li><a href="services.html">Alterations</a></li>
+            <li><a href="products.html">New Arrivals</a></li>
+            <li><a href="contact.html">Book a Fitting</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer Column 4: Legal & Support links -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Information</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <!--
+              &amp; = HTML ENTITY for the & symbol.
+              In HTML, & starts special codes called "entities".
+              If you type & directly, the browser may get confused.
+              Safe way: write &amp; instead.
+              Other common entities:
+                &lt;   = less-than sign <
+                &gt;   = greater-than sign >
+                &copy; = copyright symbol ©
+                &nbsp; = non-breaking space (a space that won't line-break)
+            -->
+            <li><a href="#">Support</a></li>
+            <li><a href="#">FAQs</a></li>
+            <!--
+              href="#" = a placeholder link that goes nowhere.
+              The # symbol means "stay on the current page."
+              In a real project, replace # with real page URLs.
+            -->
+          </ul>
+        </div>
+
+      </div>
+      <!-- End of .footer-grid -->
+
+    </div>
+    <!-- End of .page-wrap -->
+
+  </section>
+  <!-- End of footer widgets section -->
+
+
+  <!-- ====================================================================
+       SECTION 7: FOOTER BAR
+       The very last strip at the bottom — copyright notice only.
+       <footer> is the semantic HTML5 tag for page footer content.
+  ==================================================================== -->
+  <footer class="footer-bar">
+  <!--
+    <footer> = semantic tag. Tells browsers and search engines:
+    "This is the footer area of the page."
+    class="footer-bar" = even darker background (#0c0a08) than the
+    footer-widgets section above, centered text, subtle copyright styling.
+  -->
+
+    <p>Copyright &copy; 2026 ClothingCo. All rights reserved.</p>
+    <!--
+      &copy; = HTML entity for the © copyright symbol.
+      You could type © directly (UTF-8 supports it),
+      but &copy; is the safer, more compatible way to write it.
+    -->
+
+  </footer>
+  <!-- End of <footer> -->
+
+
+  <!--
+    NOTE: This page has NO <script> tags.
+    Scripts are only needed when there is JavaScript functionality.
+    The home page (index.html) has scripts for the LightSlider plugin.
+    This about page is static HTML — no JavaScript required.
+
+    RULE OF THUMB:
+    - When you DO use scripts, place them at the BOTTOM of <body>.
+    - Reason: HTML loads top to bottom. Scripts at the bottom run
+      AFTER all HTML elements exist, preventing errors.
+  -->
+
+</body>
+<!--
+  </body> closes the visible page content.
+  Everything the user sees is between <body> and </body>.
+-->
+
+</html>
+<!--
+  </html> closes the root element.
+  This MUST be the very last line in the file.
+  Every tag opened must be closed: <html>...</html>,
+  <body>...</body>, <div>...</div>, etc.
+-->

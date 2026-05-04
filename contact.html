@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<!-- DOCTYPE = tells the browser this is a modern HTML5 page. Always line 1. -->
+
+<html lang="en">
+<!-- <html> = the root element. Wraps the entire page. lang="en" = English. -->
+
+<head>
+<!-- <head> = invisible settings area. Fonts, CSS links, page title go here. -->
+
+  <meta charset="UTF-8">
+  <!-- UTF-8 = supports all characters: English, Hindi, emojis, symbols. -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Makes the page display correctly on mobile phones. -->
+
+  <title>Contact — ClothingCo.</title>
+  <!-- Text shown on the browser tab and in Google search results. -->
+
+  <!-- Google Fonts: preconnect = start connecting to font servers early -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Load the two fonts: Cormorant Garamond (headings) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Our shared CSS file — styles all pages of the site -->
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+<!-- <body> = everything the user sees goes here. -->
+
+
+  <!-- ====================================================================
+       HEADER — sticky top bar with logo and search
+       (Same on every page — see index.html comments for full explanation)
+  ==================================================================== -->
+  <header class="main-header">
+    <div class="header-inner">
+
+      <div class="logo-holder">
+        <a href="index.html" class="logo-text">Clothing<span>Co.</span></a>
+        <!-- Logo links back to home. <span> wraps "Co." for terracotta color. -->
+      </div>
+
+      <div class="search-holder">
+        <form method="get">
+          <input type="search" name="s" placeholder="Search products…">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ====================================================================
+       NAVIGATION — dark menu bar with page links and dropdown
+       (Same on every page — see index.html comments for full explanation)
+  ==================================================================== -->
+  <nav class="main-menu">
+    <div class="nav-inner">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="services.html">Services</a>
+          <ul class="drop">
+            <!-- Dropdown submenu — hidden by default, shown on hover via CSS -->
+            <li><a href="services.html">Custom Tailoring</a></li>
+            <li><a href="services.html">Alterations</a></li>
+            <li><a href="services.html">Bridal Wear</a></li>
+          </ul>
+        </li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <!--
+          class="active" = marks Contact as the CURRENT page.
+          CSS gives it white text + terracotta background to highlight it.
+          Only ONE link should have class="active" — whichever page you're on.
+        -->
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ====================================================================
+       HERO BANNER — dark heading section at the top of the page
+       (Same pattern on all inner pages — see about.html for full explanation)
+  ==================================================================== -->
+  <section class="page-hero">
+    <div class="page-wrap">
+      <span class="eyebrow">Get in Touch</span>
+      <!-- Small uppercase label above the main heading -->
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you — whether it's a fitting, a question, or just a hello.</p>
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       GOOGLE MAPS EMBED
+       An <iframe> that displays an interactive Google Map.
+
+       KEY CONCEPTS HERE:
+       - <iframe> = a window INTO another website embedded in our page
+       - The map URL comes from Google Maps → Share → Embed a map
+       - Inline styles override CSS class defaults (border-radius, height)
+       - allowfullscreen = lets users expand the map
+       - loading="lazy" = map only loads when user scrolls near it (faster page)
+       - referrerpolicy = a security setting for privacy
+  ==================================================================== -->
+  <div class="gmap" style="border-radius: 0; height: 320px;">
+  <!--
+    class="gmap" = applies border, rounded corners, overflow: hidden from CSS.
+    style="border-radius: 0;" = OVERRIDES the default rounded corners.
+      The map goes edge to edge (no rounded corners at this position).
+    style="height: 320px;" = makes the map taller than the default 260px.
+
+    TWO inline styles on one element — they are separated by semicolons:
+    style="border-radius: 0; height: 320px;"
+  -->
+
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.591685614694!2d72.82742367466223!3d18.949459055933964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7ce216f7b4f25%3A0x34633cc96bd2ebb0!2sMangaldas%20Market%20Tea%20House!5e0!3m2!1sen!2sin!4v1774087064433!5m2!1sen!2sin"
+      width="100%"
+      height="320"
+      style="border: 0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <!--
+      <iframe> = Inline Frame. Embeds another webpage (here: Google Maps)
+        inside our page. Think of it as a "window" cut into our page
+        that shows a different website inside it.
+
+      src="https://www.google.com/maps/embed?pb=..." →
+        The URL of the map to embed. This long URL is generated by
+        Google Maps when you click Share → Embed a map → Copy HTML.
+        The ?pb=... part contains encoded location coordinates.
+
+      width="100%" →
+        Map fills the full width of its container (.gmap div).
+        This is an HTML attribute, not CSS — both work for width.
+
+      height="320" →
+        Map is 320px tall. This matches the height set on the parent div.
+
+      style="border: 0;" →
+        iframes have a default visible border. This removes it.
+
+      allowfullscreen="" →
+        Lets users click a button to expand the map to full screen.
+        The empty "" value is intentional — it's a boolean attribute
+        (its presence alone enables the feature, no value needed).
+
+      loading="lazy" →
+        The map only starts loading when the user scrolls near it.
+        Without this, the map loads immediately even if the user
+        never scrolls down. lazy = faster initial page load.
+
+      referrerpolicy="no-referrer-when-downgrade" →
+        A security/privacy setting.
+        Controls what information our website shares with Google
+        when the browser loads the map.
+        "no-referrer-when-downgrade" = standard safe setting.
+        You don't need to change this — it's auto-generated by Google.
+    -->
+
+  </div>
+  <!-- End of map section -->
+
+
+  <!-- ====================================================================
+       CONTACT CONTENT SECTION
+       Two-column layout:
+       LEFT  = Contact form (for sending a message)
+       RIGHT = Studio info (address, email, phone, hours)
+
+       KEY CONCEPTS HERE:
+       - <form> with method="post" (different from method="get")
+       - input types: text, email, tel (phone), textarea
+       - required attribute — makes a field mandatory
+       - <label> wrapping an <input> — better accessibility
+       - <table> for structured hours data
+       - mailto: and tel: link protocols
+  ==================================================================== -->
+  <section class="contact-section" style="background: var(--cream);">
+  <!--
+    class="contact-section" = applies padding (72px top/bottom) from style.css.
+    style="background: var(--cream);" = inline style sets the background
+    to the cream color variable. Overrides the default white.
+    var(--cream) = uses our CSS variable defined in :root in style.css.
+  -->
+
+    <div class="page-wrap">
+    <!-- Centered container, max 1120px wide, auto left/right margins. -->
+
+      <div class="contact-grid">
+      <!--
+        class="contact-grid" = CSS Grid layout from style.css:
+          grid-template-columns: 1fr 1fr; → two equal columns
+          gap: 50px; → 50px space between form and info
+          align-items: start; → columns align at top, not stretched
+        On tablet (≤960px): switches to 1 column (form then info, stacked).
+      -->
+
+
+        <!-- ── LEFT COLUMN: CONTACT FORM ── -->
+        <div class="contact-form-wrap">
+
+          <span class="eyebrow">Send a Message</span>
+          <!-- Small terracotta label above the heading -->
+
+          <h2>Let's Talk</h2>
+          <!-- Section heading. Styled large and serif by .contact-form-wrap h2 -->
+
+          <p class="sub">Fill in the form and we'll get back to you within 24 hours.</p>
+          <!--
+            class="sub" = subtitle/subheading style.
+            Small, muted color, margin below.
+          -->
+
+          <!-- ── THE CONTACT FORM ── -->
+          <form action="" method="post" class="c-form">
+          <!--
+            <form> = groups all form fields and the submit button.
+
+            action="" = WHERE the form data is sent when submitted.
+              "" (empty) = sends to the SAME page URL.
+              In a real project, this would be a server script:
+              action="send-email.php" or a service URL.
+
+            method="post" = HOW the data is sent.
+              POST = data is sent in the request BODY (hidden from URL).
+                Use POST for: sensitive data, large data, form submissions.
+              GET  = data is sent in the URL (visible).
+                Use GET for: search boxes, filters.
+              Contact forms should ALWAYS use POST (emails/names are private).
+
+            class="c-form" = applies the flex column layout from style.css:
+              display: flex; flex-direction: column; gap: 14px;
+              Fields stack vertically with 14px gaps between them.
+          -->
+
+            <!-- FIELD 1: Name -->
+            <label>
+            <!--
+              <label> = describes what the input is for.
+              GOOD PRACTICE: Wrap <label> AROUND the input.
+              This means clicking the label text also focuses the input.
+              Much better for accessibility and usability.
+
+              CSS styles .c-form label as:
+                display: flex; flex-direction: column; gap: 5px;
+              So the label text sits ABOVE the input field.
+            -->
+              <span>Your Name</span>
+              <!--
+                <span> = the visible label text ("Your Name").
+                CSS styles it small, uppercase, semi-bold, muted color.
+              -->
+              <input type="text" name="c_name" placeholder="e.g. Priya Sharma" required>
+              <!--
+                type="text" = a regular text input.
+                  Other types: email, password, tel, number, date, etc.
+                name="c_name" = the field's name when data is submitted.
+                  Server receives: c_name=Priya+Sharma
+                placeholder="e.g. Priya Sharma" = example text shown when empty.
+                  Disappears as soon as user starts typing.
+                required = the form CANNOT be submitted if this is empty.
+                  Browser shows an error message if user tries to submit blank.
+                  No value needed — just the word "required" is enough.
+              -->
+            </label>
+
+            <!-- FIELD 2: Email -->
+            <label>
+              <span>Email Address</span>
+              <input type="email" name="c_email" placeholder="you@example.com" required>
+              <!--
+                type="email" = a special email input.
+                  Browser VALIDATES the format automatically.
+                  If user types "hello" (no @ symbol), the browser
+                  shows an error: "Please include an @ in the email address."
+                  On mobile, shows an email keyboard (with @ key prominent).
+                required = field must be filled before submitting.
+              -->
+            </label>
+
+            <!-- FIELD 3: Phone (optional — no "required" attribute) -->
+            <label>
+              <span>Phone Number</span>
+              <input type="tel" name="c_phone" placeholder="+91 98765 43210">
+              <!--
+                type="tel" = a telephone number input.
+                  On mobile, opens the phone number keyboard.
+                  Unlike type="email", browsers DON'T validate phone format
+                  (formats vary too much globally: +91, 0, etc.)
+                name="c_phone" = field name for form submission.
+                No "required" = this field is OPTIONAL. User can skip it.
+              -->
+            </label>
+
+            <!-- FIELD 4: Message (multi-line textarea) -->
+            <label>
+              <span>Your Message</span>
+              <textarea name="c_message" rows="5" placeholder="Tell us about your garment, fitting, or enquiry…" required></textarea>
+              <!--
+                <textarea> = a multi-line text input. Different from <input>!
+                  <input> = single line only.
+                  <textarea> = as many lines as needed. User can type paragraphs.
+
+                name="c_message" = field name for form submission.
+
+                rows="5" = the textarea starts 5 lines tall.
+                  CSS also sets min-height: 130px and resize: vertical
+                  so users can drag it taller if needed.
+
+                placeholder="..." = hint text shown when empty.
+
+                required = must be filled before submitting.
+
+                IMPORTANT: <textarea> needs a CLOSING TAG </textarea>.
+                Unlike <input> which is self-closing (no </input> needed),
+                <textarea> must be: <textarea></textarea>
+                Any text between the tags appears as default content.
+                We leave it empty so placeholder shows instead.
+              -->
+            </label>
+
+            <!-- SUBMIT BUTTON -->
+            <button type="submit" class="btn-send">Send Message</button>
+            <!--
+              type="submit" = clicking this submits the entire form.
+              class="btn-send" = dark background button from style.css.
+                Turns terracotta on hover. Lifts 1px up (translateY(-1px)).
+              "Send Message" = the text shown on the button.
+
+              NOTE: This is a <button> inside a <form>, not an <a> link.
+              Use <button type="submit"> to submit forms.
+              Use <a href="..."> for navigation links.
+            -->
+
+          </form>
+          <!-- End of contact form -->
+
+        </div>
+        <!-- End of .contact-form-wrap (left column) -->
+
+
+        <!-- ── RIGHT COLUMN: STUDIO INFORMATION ── -->
+        <div class="contact-info">
+
+          <span class="eyebrow">Find Us</span>
+          <h2>Studio Details</h2>
+
+          <!-- ── INFO BLOCKS: Address, Email, Phone ── -->
+          <div class="info-blocks">
+          <!--
+            class="info-blocks" = a flex column layout:
+              display: flex; flex-direction: column; gap: 20px;
+            Each info block (address, email, phone) stacks vertically.
+          -->
+
+            <!-- Address Block -->
+            <div class="info-block">
+            <!--
+              class="info-block" = a white card with:
+                display: flex → icon and text side by side
+                gap: 16px → space between icon and text
+                align-items: flex-start → icon aligns to top of text
+                border, border-radius, padding → card styling
+            -->
+              <div class="info-icon">📍</div>
+              <!--
+                class="info-icon" = a small square box with terracotta gradient.
+                The emoji is the icon. No image file needed.
+                flex-shrink: 0 = icon keeps its size, never squishes.
+              -->
+              <div>
+              <!-- Plain wrapper div for the h4 + p text block -->
+                <h4>Address</h4>
+                <p>Mangaldas Market Area, Mumbai, Maharashtra, India</p>
+              </div>
+            </div>
+
+            <!-- Email Block -->
+            <div class="info-block">
+              <div class="info-icon">✉️</div>
+              <div>
+                <h4>Email</h4>
+                <a href="mailto:hello@clothingco.in">hello@clothingco.in</a>
+                <!--
+                  href="mailto:..." = a SPECIAL link protocol.
+                  Clicking it opens the user's default email app
+                  (Gmail, Outlook, Apple Mail, etc.) with this address
+                  pre-filled in the "To:" field.
+                  Format: mailto:emailaddress@domain.com
+                  The link text can be anything — here it shows the email address.
+                -->
+              </div>
+            </div>
+
+            <!-- Phone Block -->
+            <div class="info-block">
+              <div class="info-icon">📞</div>
+              <div>
+                <h4>Phone</h4>
+                <a href="tel:+919876543210">+91 98765 43210</a>
+                <!--
+                  href="tel:..." = another SPECIAL link protocol.
+                  On mobile: tapping it opens the phone dialer with the
+                  number pre-filled, ready to call.
+                  On desktop: may open Skype, FaceTime, or similar.
+                  Format: tel:+countrycodenumber (no spaces in the href).
+                  The link text can be formatted with spaces for readability.
+                -->
+              </div>
+            </div>
+
+          </div>
+          <!-- End of .info-blocks -->
+
+
+          <!-- ── OPENING HOURS TABLE ── -->
+          <span class="eyebrow" style="display: block; margin-bottom: 14px;">Opening Hours</span>
+          <!--
+            style="display: block;" = <span> is inline by default.
+            display: block makes it take a full line, like a <p>.
+            style="margin-bottom: 14px;" = space between label and table.
+            Both inline styles on one element, separated by semicolons.
+          -->
+
+          <table class="hours-table">
+          <!--
+            <table> = used for STRUCTURED DATA that belongs in rows and columns.
+            WHEN TO USE A TABLE:
+              ✅ Use for tabular data: schedules, comparisons, pricing grids.
+              ❌ Don't use for page LAYOUT (use CSS Grid/Flexbox instead).
+            Here it's perfect — days and times are tabular data.
+
+            class="hours-table" = styles from style.css:
+              width: 100% → table fills available space
+              border-collapse: collapse → removes gaps between cell borders
+              font-size: 0.88rem → slightly smaller text
+          -->
+
+            <tr>
+            <!--
+              <tr> = Table Row. One row of the table.
+              This table has 3 rows (Mon-Fri, Saturday, Sunday).
+            -->
+              <td>Monday – Friday</td>
+              <!--
+                <td> = Table Data cell. One cell inside a row.
+                Each row has 2 cells: day name on left, hours on right.
+                CSS styles .hours-table td with padding and a bottom border.
+              -->
+              <td>9:00 AM – 6:00 PM</td>
+              <!--
+                The second <td> in each row (the time).
+                CSS styles td:last-child { text-align: right; }
+                So times align to the RIGHT edge. Days align left.
+                This creates a clean two-column hours layout.
+              -->
+            </tr>
+
+            <tr>
+              <td>Saturday</td>
+              <td>10:00 AM – 5:00 PM</td>
+            </tr>
+
+            <tr>
+              <td>Sunday</td>
+              <td>Closed</td>
+              <!--
+                CSS: .hours-table tr:last-child td { border-bottom: none; }
+                The last row has NO bottom border — clean finish.
+              -->
+            </tr>
+
+          </table>
+          <!-- End of hours table -->
+
+        </div>
+        <!-- End of .contact-info (right column) -->
+
+      </div>
+      <!-- End of .contact-grid -->
+
+    </div>
+    <!-- End of .page-wrap -->
+
+  </section>
+  <!-- End of contact section -->
+
+
+  <!-- ====================================================================
+       FOOTER WIDGETS + FOOTER BAR
+       (Same on every page — see index.html / about.html for full explanation)
+  ==================================================================== -->
+  <section class="footer-widgets">
+    <div class="page-wrap">
+      <div class="footer-grid">
+
+        <!-- Column 1: Brand + Address -->
+        <div class="footer-widget">
+          <div class="footer-brand">Clothing<span>Co.</span></div>
+          <address class="fw-desc">Mumbai, Maharashtra, India</address>
+        </div>
+
+        <!-- Column 2: Sitemap -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Sitemap</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Quick Links -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Quick Links</h4>
+          <ul>
+            <li><a href="services.html">Custom Tailoring</a></li>
+            <li><a href="services.html">Alterations</a></li>
+            <li><a href="products.html">New Arrivals</a></li>
+            <li><a href="contact.html">Book a Fitting</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Legal / Info -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Information</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <!-- &amp; = HTML entity for the & symbol -->
+            <li><a href="#">Support</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <p>Copyright &copy; 2026 ClothingCo. All rights reserved.</p>
+    <!-- &copy; = HTML entity for the © copyright symbol -->
+  </footer>
+
+
+</body>
+</html>

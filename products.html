@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<!-- DOCTYPE = tells the browser this is a modern HTML5 page. Always line 1. -->
+
+<html lang="en">
+<!-- <html> = root element that wraps everything. lang="en" = English page. -->
+
+<head>
+<!-- <head> = invisible settings section. Fonts, CSS links, title go here. -->
+
+  <meta charset="UTF-8">
+  <!-- Supports all characters: English, Hindi, emojis, symbols. -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Makes the page look correct on mobile phones. -->
+
+  <title>Products — ClothingCo.</title>
+  <!-- Text shown on the browser tab and in Google search results. -->
+
+  <!-- Google Fonts: preconnect starts connecting to font servers early -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Load Cormorant Garamond (headings) + DM Sans (body text) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Our shared CSS file for all pages -->
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+<!-- <body> = everything visible to the user goes here. -->
+
+
+  <!-- ====================================================================
+       HEADER — sticky top bar with logo and search
+       (Same on every page — see index.html for full explanation)
+  ==================================================================== -->
+  <header class="main-header">
+    <div class="header-inner">
+
+      <div class="logo-holder">
+        <a href="index.html" class="logo-text">Clothing<span>Co.</span></a>
+        <!-- <span> wraps "Co." so CSS can color it terracotta separately -->
+      </div>
+
+      <div class="search-holder">
+        <form method="get">
+          <!-- method="get" = search term appears in the URL when submitted -->
+          <input type="search" name="s" placeholder="Search products…">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ====================================================================
+       NAVIGATION — dark menu bar with links and dropdown
+       (Same on every page — see index.html for full explanation)
+  ==================================================================== -->
+  <nav class="main-menu">
+    <div class="nav-inner">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="services.html">Services</a>
+          <ul class="drop">
+            <!-- Dropdown: hidden by default, shown on hover via CSS -->
+            <li><a href="services.html">Custom Tailoring</a></li>
+            <li><a href="services.html">Alterations</a></li>
+            <li><a href="services.html">Bridal Wear</a></li>
+          </ul>
+        </li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <!--
+          class="active" = marks Products as the current page.
+          CSS highlights it: white text + terracotta background.
+          Every page has class="active" on a DIFFERENT link.
+        -->
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ====================================================================
+       HERO BANNER — dark heading section at the top
+       (Same pattern on all inner pages — see about.html for explanation)
+  ==================================================================== -->
+  <section class="page-hero">
+    <div class="page-wrap">
+      <span class="eyebrow">New Collection 2026</span>
+      <!-- eyebrow = small spaced-out uppercase label above the heading -->
+      <h1>Our Products</h1>
+      <!-- Only ONE <h1> per page — the main page topic -->
+      <p>Carefully curated pieces designed to make you look and feel exceptional, every day.</p>
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       PRODUCTS GRID SECTION
+       Displays 6 product cards in a 3-column CSS Grid layout.
+
+       KEY CONCEPTS HERE:
+       - <article> = semantic tag for self-contained content (each product)
+       - <img> with src and alt attributes
+       - Placeholder images from placehold.co (a free image placeholder service)
+       - object-fit: cover in CSS makes images crop cleanly
+       - The read-more link uses ::after in CSS to add the → arrow
+  ==================================================================== -->
+  <section class="products-section">
+  <!--
+    class="products-section" = padding: 72px top/bottom, cream background.
+    Defined in style.css.
+  -->
+
+    <div class="page-wrap">
+    <!-- Centered max-width container -->
+
+      <!-- Section heading area -->
+      <div class="section-head">
+      <!--
+        class="section-head" = centered heading block from style.css:
+          text-align: center;
+          margin-bottom: 52px; (space below before the grid starts)
+      -->
+
+        <span class="eyebrow">The Collection</span>
+        <!-- Small terracotta label above the main heading -->
+
+        <h2>Featured Pieces</h2>
+        <!--
+          <h2> = second-level heading. We already have an <h1> in the hero.
+          Each page should have exactly ONE <h1>, but can have many <h2>s.
+        -->
+
+        <div class="divider"></div>
+        <!--
+          class="divider" = a short 48px-wide terracotta bar under the heading.
+          It's an empty <div> — its appearance comes entirely from CSS:
+          width: 48px; height: 2px; background: var(--accent);
+          margin: 14px auto 0; (centers it below the heading)
+        -->
+
+        <p>Handpicked garments crafted from premium fabrics for every occasion.</p>
+        <!-- Subtitle text below the divider. Styled muted and small. -->
+
+      </div>
+      <!-- End of .section-head -->
+
+
+      <!-- ── 3-COLUMN PRODUCT GRID ── -->
+      <div class="products-grid">
+      <!--
+        class="products-grid" = CSS Grid layout from style.css:
+          display: grid;
+          grid-template-columns: repeat(3, 1fr); → 3 equal columns
+          gap: 26px; → 26px between cards
+        On tablet (≤960px): switches to 2 columns.
+        On mobile (≤640px): switches to 1 column.
+        The 6 cards automatically fill the grid rows — no extra HTML needed.
+      -->
+
+
+        <!-- ── PRODUCT CARD 1 ── -->
+        <article class="product-card">
+        <!--
+          <article> = semantic HTML5 tag for self-contained, reusable content.
+          Each product card is an "article" — it makes sense on its own.
+          Other good uses of <article>: blog posts, news items, reviews.
+          class="product-card" = white card with border, hover lift effect,
+          and image zoom on hover. All defined in style.css.
+        -->
+
+          <div class="product-img">
+          <!--
+            class="product-img" = the image container from style.css:
+              overflow: hidden → clips the image when it zooms on hover
+              aspect-ratio: 4/3 → always 4 wide : 3 tall (like a photo)
+              background: #eee → grey fallback if image fails to load
+            The aspect-ratio ensures ALL cards have the same image height.
+          -->
+
+            <img src="https://placehold.co/600x400/1a1a1a/c0623a?text=Product+One" alt="Product One">
+            <!--
+              <img> = displays an image on the page.
+              It is a SELF-CLOSING tag — no </img> needed.
+
+              src="https://placehold.co/600x400/1a1a1a/c0623a?text=Product+One" →
+                This is a PLACEHOLDER image from placehold.co (a free service).
+                URL breakdown:
+                  600x400    = image size: 600px wide, 400px tall
+                  /1a1a1a    = background color (dark charcoal hex code)
+                  /c0623a    = text color (terracotta hex code)
+                  ?text=Product+One = text shown on the image
+
+                In a REAL project, replace this with your actual image:
+                src="images/product-linen-kurta.jpg"
+
+              alt="Product One" →
+                alt = "alternative text". VERY IMPORTANT!
+                - If the image fails to load, this text shows instead.
+                - Screen readers read this text aloud for blind users.
+                - Search engines use alt text to understand the image.
+                - Always write descriptive alt text, not just "image" or "photo".
+                Better alt: alt="Classic Linen Kurta in natural beige"
+
+              CSS styles this image:
+                width: 100%; height: 100%; → fills the container
+                object-fit: cover → crops to fit without stretching
+                transition: transform .5s → zoom animates on hover
+            -->
+
+          </div>
+          <!-- End of .product-img -->
+
+          <div class="product-body">
+          <!--
+            class="product-body" = the text area below the image.
+            padding: 22px → comfortable spacing inside.
+          -->
+
+            <h3>Classic Linen Kurta</h3>
+            <!--
+              <h3> = third-level heading. Used for card/item titles.
+              Hierarchy so far on this page: h1 (hero) → h2 (section) → h3 (card)
+            -->
+
+            <p>Lightweight, breathable linen kurta perfect for warm Mumbai days and festive evenings.</p>
+            <!-- Short description. Styled muted, small font, 1.7 line height. -->
+
+            <a href="#" class="read-more">View Details</a>
+            <!--
+              href="#" = placeholder link (goes nowhere currently).
+              In a real project: href="product-linen-kurta.html"
+
+              class="read-more" = a styled text link from style.css:
+                Small, uppercase, terracotta color.
+                display: inline-flex → sits inline, with arrow beside it.
+                CSS ::after adds the → arrow automatically.
+                On hover: the gap between text and arrow grows (slides apart).
+            -->
+
+          </div>
+
+        </article>
+        <!-- End of product card 1 -->
+
+
+        <!-- ── PRODUCT CARD 2 ── -->
+        <article class="product-card">
+          <div class="product-img">
+            <img src="https://placehold.co/600x400/1a1208/c0623a?text=Product+Two" alt="Product Two">
+            <!--
+              Same placeholder service. Background is now #1a1208 (dark olive/brown).
+              Change the hex codes to use any colors for placeholder backgrounds.
+            -->
+          </div>
+          <div class="product-body">
+            <h3>Tailored Blazer</h3>
+            <p>A sharp, structured blazer made to measure — ideal for professional and formal settings.</p>
+            <a href="#" class="read-more">View Details</a>
+          </div>
+        </article>
+
+
+        <!-- ── PRODUCT CARD 3 ── -->
+        <article class="product-card">
+          <div class="product-img">
+            <img src="https://placehold.co/600x400/101820/c0623a?text=Product+Three" alt="Product Three">
+            <!-- #101820 = very dark navy blue placeholder background -->
+          </div>
+          <div class="product-body">
+            <h3>Embroidered Anarkali</h3>
+            <p>Intricately embroidered anarkali suit crafted for celebrations and special occasions.</p>
+            <a href="#" class="read-more">View Details</a>
+          </div>
+        </article>
+
+
+        <!-- ── PRODUCT CARD 4 ── -->
+        <article class="product-card">
+          <div class="product-img">
+            <img src="https://placehold.co/600x400/181010/c0623a?text=Product+Four" alt="Product Four">
+            <!-- #181010 = very dark warm black placeholder background -->
+          </div>
+          <div class="product-body">
+            <h3>Cotton Palazzo Set</h3>
+            <p>Breezy cotton palazzo set — relaxed silhouette, refined finish for everyday elegance.</p>
+            <a href="#" class="read-more">View Details</a>
+          </div>
+        </article>
+
+
+        <!-- ── PRODUCT CARD 5 ── -->
+        <article class="product-card">
+          <div class="product-img">
+            <img src="https://placehold.co/600x400/101810/c0623a?text=Product+Five" alt="Product Five">
+            <!-- #101810 = very dark green-black placeholder background -->
+          </div>
+          <div class="product-body">
+            <h3>Bandhgala Suit</h3>
+            <p>The timeless bandhgala — reimagined in fine wool for today's discerning gentleman.</p>
+            <a href="#" class="read-more">View Details</a>
+          </div>
+        </article>
+
+
+        <!-- ── PRODUCT CARD 6 ── -->
+        <article class="product-card">
+          <div class="product-img">
+            <img src="https://placehold.co/600x400/18100a/c0623a?text=Product+Six" alt="Product Six">
+            <!-- #18100a = very dark brown-black placeholder background -->
+          </div>
+          <div class="product-body">
+            <h3>Silk Saree Blouse</h3>
+            <p>Custom-fitted silk blouses crafted to complement your saree collection perfectly.</p>
+            <a href="#" class="read-more">View Details</a>
+          </div>
+        </article>
+
+
+      </div>
+      <!-- End of .products-grid -->
+      <!--
+        HOW THE GRID WORKS VISUALLY:
+        6 cards fill a 3-column grid automatically:
+        [ Card 1 ] [ Card 2 ] [ Card 3 ]   ← Row 1 (auto-placed by grid)
+        [ Card 4 ] [ Card 5 ] [ Card 6 ]   ← Row 2 (auto-placed by grid)
+        You don't need to manually specify rows — CSS Grid handles it.
+        Add more <article> cards and they just flow into new rows!
+      -->
+
+    </div>
+    <!-- End of .page-wrap -->
+
+  </section>
+  <!-- End of products section -->
+
+
+  <!-- ====================================================================
+       CTA STRIP — dark call-to-action band
+       (Same pattern on every page — see index.html for full explanation)
+  ==================================================================== -->
+  <section class="cta-strip">
+  <!--
+    class="cta-strip" = dark background, centered text, terracotta glow,
+    and large button. All styled in style.css.
+  -->
+    <div class="page-wrap">
+      <h2>Want Something Custom?</h2>
+      <p>Every piece can be made to your exact measurements and specifications.</p>
+      <a href="contact.html" class="cta-btn">Book a Consultation</a>
+      <!--
+        class="cta-btn" = large terracotta button from style.css.
+        href="contact.html" = takes user to the contact page.
+        Using <a> (not <button>) because this is navigation, not form submission.
+      -->
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       FOOTER WIDGETS + FOOTER BAR
+       (Same on every page — see index.html / about.html for full explanation)
+  ==================================================================== -->
+  <section class="footer-widgets">
+    <div class="page-wrap">
+      <div class="footer-grid">
+        <!--
+          4-column CSS Grid:
+          grid-template-columns: 1.6fr 1fr 1fr 1fr;
+          Column 1 (brand) is wider than the others.
+        -->
+
+        <!-- Column 1: Brand + Address -->
+        <div class="footer-widget">
+          <div class="footer-brand">Clothing<span>Co.</span></div>
+          <address class="fw-desc">Mumbai, Maharashtra, India</address>
+        </div>
+
+        <!-- Column 2: Page links (Sitemap) -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Sitemap</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Quick Links to popular pages -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Quick Links</h4>
+          <ul>
+            <li><a href="services.html">Custom Tailoring</a></li>
+            <li><a href="services.html">Alterations</a></li>
+            <li><a href="products.html">New Arrivals</a></li>
+            <li><a href="contact.html">Book a Fitting</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Legal & Support links -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Information</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <!-- &amp; = HTML entity for the & symbol -->
+            <li><a href="#">Support</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <p>Copyright &copy; 2026 ClothingCo. All rights reserved.</p>
+    <!-- &copy; = HTML entity for © copyright symbol -->
+  </footer>
+
+
+</body>
+</html>

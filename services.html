@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<!-- DOCTYPE = tells the browser this is a modern HTML5 page. Always line 1. -->
+
+<html lang="en">
+<!-- <html> = root element that wraps everything. lang="en" = English page. -->
+
+<head>
+<!-- <head> = invisible settings section. Fonts, CSS links, title go here. -->
+
+  <meta charset="UTF-8">
+  <!-- Supports all characters: English, Hindi, emojis, symbols. -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Makes the page look correct on mobile phones. -->
+
+  <title>Services — ClothingCo.</title>
+  <!-- Text shown on the browser tab and in Google search results. -->
+
+  <!-- Google Fonts: preconnect starts connecting to font servers early -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Load Cormorant Garamond (headings) + DM Sans (body text) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Our shared CSS file — applies styles to all pages -->
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+<!-- <body> = everything the user sees goes here. -->
+
+
+  <!-- ====================================================================
+       HEADER — sticky top bar with logo and search
+       (Same on every page — see index.html for full explanation)
+  ==================================================================== -->
+  <header class="main-header">
+    <div class="header-inner">
+
+      <div class="logo-holder">
+        <a href="index.html" class="logo-text">Clothing<span>Co.</span></a>
+        <!-- Logo links to home. <span> wraps "Co." for terracotta color. -->
+      </div>
+
+      <div class="search-holder">
+        <form method="get">
+          <input type="search" name="s" placeholder="Search products…">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ====================================================================
+       NAVIGATION — dark menu bar with links and dropdown
+
+       NOTICE on this page: class="active" is on the Services link
+       AND the dropdown links use href="#" (placeholders within the page).
+       On other pages, dropdown links point to services.html.
+       Here we're already ON services.html, so # keeps us on this page.
+  ==================================================================== -->
+  <nav class="main-menu">
+    <div class="nav-inner">
+      <ul>
+
+        <li><a href="index.html">Home</a></li>
+
+        <li>
+          <a href="services.html" class="active">Services</a>
+          <!--
+            class="active" = this is the CURRENT page (Services).
+            CSS gives it white text + terracotta background.
+            Note: class="active" is on the TOP-LEVEL link, not inside the dropdown.
+          -->
+          <ul class="drop">
+          <!--
+            The dropdown for Services.
+            On THIS page (services.html), the dropdown links use href="#"
+            because we're already here. They would normally link to
+            specific service sections with anchor IDs like:
+            href="services.html#tailoring" or href="#tailoring"
+          -->
+            <li><a href="#">Custom Tailoring</a></li>
+            <li><a href="#">Alterations</a></li>
+            <li><a href="#">Bridal Wear</a></li>
+            <!--
+              href="#" = stays on the current page. Scrolls to the top.
+              In a real project, these would link to section anchors:
+              <li><a href="#custom-tailoring">Custom Tailoring</a></li>
+              And the section would have: <section id="custom-tailoring">
+            -->
+          </ul>
+        </li>
+
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ====================================================================
+       HERO BANNER — dark heading section at the top
+       (Same pattern on all inner pages — see about.html for explanation)
+  ==================================================================== -->
+  <section class="page-hero">
+    <div class="page-wrap">
+      <span class="eyebrow">What We Offer</span>
+      <!-- eyebrow = small terracotta uppercase label above the heading -->
+      <h1>Our Services</h1>
+      <!-- Only ONE <h1> per page — signals the main topic to search engines -->
+      <p>From bespoke tailoring to express alterations — every thread handled with care.</p>
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       SERVICES GRID SECTION
+       Displays 6 service cards in a 3-column CSS Grid layout.
+
+       KEY CONCEPTS HERE:
+       - <article> = semantic tag for self-contained content (each service)
+       - Emoji icons instead of image files — simple and no loading needed
+       - The card hover effects (lift, underline bar, icon animation)
+         are all handled purely by CSS in style.css
+       - .read-more arrow → is added automatically by CSS ::after
+  ==================================================================== -->
+  <section class="services-section">
+  <!--
+    class="services-section" = padding: 72px top/bottom, cream background.
+    Defined in style.css.
+  -->
+
+    <div class="page-wrap">
+    <!-- Centered max-width container — prevents content stretching too wide -->
+
+      <!-- Section Heading -->
+      <div class="section-head">
+      <!--
+        class="section-head" = centered heading block:
+          text-align: center;
+          margin-bottom: 52px; → space before the grid starts
+      -->
+
+        <span class="eyebrow">Full Range</span>
+
+        <h2>Everything You Need</h2>
+
+        <div class="divider"></div>
+        <!--
+          An empty <div> styled entirely by CSS:
+          width: 48px; height: 2px; background: var(--accent);
+          margin: 14px auto 0; → centered below the heading
+          It's a visual accent bar — no content, just decoration.
+        -->
+
+        <p>Explore our complete suite of clothing services, designed for every occasion and requirement.</p>
+
+      </div>
+      <!-- End of section heading -->
+
+
+      <!-- ── 3-COLUMN SERVICES GRID ── -->
+      <div class="services-grid">
+      <!--
+        class="services-grid" = CSS Grid layout from style.css:
+          display: grid;
+          grid-template-columns: repeat(3, 1fr); → 3 equal columns
+          gap: 26px; → spacing between all cards
+        On tablet (≤960px): switches to 2 columns.
+        On mobile (≤640px): switches to 1 column.
+        6 cards fill 2 rows of 3 automatically. No extra HTML needed.
+      -->
+
+
+        <!-- ── SERVICE CARD 1: Custom Tailoring ── -->
+        <article class="service-card">
+        <!--
+          <article> = a self-contained piece of content.
+          Each service card stands on its own — good use of <article>.
+
+          class="service-card" = white card with lots of interactive CSS:
+            - border + border-radius → card border and rounded corners
+            - transition: transform, box-shadow → animates on hover
+            - ::after pseudo-element → the terracotta bottom bar that
+              slides in from left on hover (scaleX 0 → 1)
+            All defined in style.css.
+        -->
+
+          <div class="service-icon">✂️</div>
+          <!--
+            class="service-icon" = a 48×48px square icon box.
+            Background: terracotta gradient (linear-gradient).
+            The emoji is the "icon" — displayed at 1.3rem size.
+
+            WHY EMOJIS AS ICONS?
+            - No image files needed → faster loading
+            - No broken image if file is missing
+            - Work on all devices and operating systems
+            - Colorful and expressive
+
+            ON HOVER (.service-card:hover .service-icon):
+              transform: scale(1.1) rotate(-4deg);
+              Icon grows 10% and tilts slightly. Playful effect.
+          -->
+
+          <h3>Custom Tailoring</h3>
+          <!--
+            <h3> = third-level heading for the card title.
+            Heading hierarchy on this page:
+              <h1> → page title in hero
+              <h2> → section title ("Everything You Need")
+              <h3> → individual service card titles
+          -->
+
+          <p>Perfectly fitted garments crafted to your exact measurements and personal style preferences. Shirts, trousers, suits and more.</p>
+          <!--
+            Service description. CSS: font-size: 0.88rem, muted color,
+            line-height: 1.75, margin-bottom: 20px.
+          -->
+
+          <a href="#" class="read-more">Learn More</a>
+          <!--
+            href="#" = placeholder link (no destination page yet).
+            In a real project: href="services/custom-tailoring.html"
+
+            class="read-more" = a special styled link from style.css:
+              - Small, uppercase, terracotta text
+              - display: inline-flex → puts text and arrow in a flex row
+              - gap: 6px → space between "Learn More" and the arrow
+              - CSS ::after { content: "→"; } adds the arrow automatically
+              - On hover: gap grows to 10px → arrow slides rightward
+          -->
+
+        </article>
+        <!-- End of service card 1 -->
+
+
+        <!-- ── SERVICE CARD 2: Alterations & Repairs ── -->
+        <article class="service-card">
+          <div class="service-icon">🧵</div>
+          <h3>Alterations &amp; Repairs</h3>
+          <!--
+            &amp; = HTML entity for the & character.
+            Always write & as &amp; in HTML content.
+            In href="..." attributes, & can also be written as &amp;
+            Other entities: &lt; = <, &gt; = >, &copy; = ©, &nbsp; = space
+          -->
+          <p>Breathe new life into your wardrobe with professional alterations and expert repair work on any garment.</p>
+          <a href="#" class="read-more">Learn More</a>
+        </article>
+
+
+        <!-- ── SERVICE CARD 3: Bridal & Occasion Wear ── -->
+        <article class="service-card">
+          <div class="service-icon">👗</div>
+          <h3>Bridal &amp; Occasion Wear</h3>
+          <p>Make every milestone unforgettable with stunning, made-to-measure occasion outfits for weddings and special events.</p>
+          <a href="#" class="read-more">Learn More</a>
+        </article>
+
+
+        <!-- ── SERVICE CARD 4: Brand Embroidery ── -->
+        <article class="service-card">
+          <div class="service-icon">🏷️</div>
+          <h3>Brand Embroidery</h3>
+          <p>Add logos, monograms, and custom embroidery to uniforms, corporate merchandise, and gift items.</p>
+          <a href="#" class="read-more">Learn More</a>
+        </article>
+
+
+        <!-- ── SERVICE CARD 5: Bulk Orders ── -->
+        <article class="service-card">
+          <div class="service-icon">📦</div>
+          <h3>Bulk Orders</h3>
+          <p>Corporate uniforms and bulk clothing orders handled with speed, consistency, and attention to quality at every scale.</p>
+          <a href="#" class="read-more">Learn More</a>
+        </article>
+
+
+        <!-- ── SERVICE CARD 6: Home Pickup & Delivery ── -->
+        <article class="service-card">
+          <div class="service-icon">🚚</div>
+          <h3>Home Pickup &amp; Delivery</h3>
+          <p>Convenient doorstep collection and delivery across Mumbai so you never have to leave home for your fitting.</p>
+          <a href="#" class="read-more">Learn More</a>
+        </article>
+
+
+      </div>
+      <!-- End of .services-grid -->
+      <!--
+        HOW THE GRID FILLS AUTOMATICALLY:
+        6 cards, 3 columns → CSS Grid creates 2 rows automatically:
+        [ Card 1 ] [ Card 2 ] [ Card 3 ]   ← Row 1
+        [ Card 4 ] [ Card 5 ] [ Card 6 ]   ← Row 2
+        Add a 7th card and Grid auto-creates a 3rd row.
+        No extra HTML or CSS needed — Grid handles it!
+      -->
+
+    </div>
+    <!-- End of .page-wrap -->
+
+  </section>
+  <!-- End of services section -->
+
+
+  <!-- ====================================================================
+       CTA STRIP — dark call-to-action band
+       (Same pattern on every page — see index.html for full explanation)
+  ==================================================================== -->
+  <section class="cta-strip">
+  <!--
+    class="cta-strip" = dark background (#181510), centered text,
+    radial terracotta glow via ::before, 64px top/bottom padding.
+  -->
+    <div class="page-wrap">
+      <h2>Not Sure What You Need?</h2>
+      <p>Get in touch and our team will guide you to the perfect solution.</p>
+      <a href="contact.html" class="cta-btn">Contact Us</a>
+      <!--
+        class="cta-btn" = large terracotta button.
+        On hover: lightens to --accent-lt and lifts 2px (translateY(-2px)).
+      -->
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       FOOTER WIDGETS + FOOTER BAR
+       (Same on every page — see index.html / about.html for full explanation)
+  ==================================================================== -->
+  <section class="footer-widgets">
+    <div class="page-wrap">
+      <div class="footer-grid">
+        <!--
+          CSS Grid: grid-template-columns: 1.6fr 1fr 1fr 1fr;
+          4 columns — first column (brand) is wider than the other three.
+          On tablet: 2×2 grid. On mobile: 1 column.
+        -->
+
+        <!-- Column 1: Brand + Address -->
+        <div class="footer-widget">
+          <div class="footer-brand">Clothing<span>Co.</span></div>
+          <!-- <span> for "Co." → CSS colors it terracotta -->
+          <address class="fw-desc">Mumbai, Maharashtra, India</address>
+          <!-- <address> = semantic tag for location/contact info -->
+        </div>
+
+        <!-- Column 2: Sitemap — links to all main pages -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Sitemap</h4>
+          <ul>
+            <!-- Bullet points removed by CSS: list-style: none -->
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Quick Links to specific popular pages -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Quick Links</h4>
+          <ul>
+            <li><a href="services.html">Custom Tailoring</a></li>
+            <li><a href="services.html">Alterations</a></li>
+            <li><a href="products.html">New Arrivals</a></li>
+            <li><a href="contact.html">Book a Fitting</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Legal & Support links -->
+        <div class="footer-widget">
+          <h4 class="fw-title">Information</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <!-- &amp; = HTML entity for the & symbol -->
+            <li><a href="#">Support</a></li>
+            <li><a href="#">FAQs</a></li>
+            <!-- href="#" = placeholder links (no real page yet) -->
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <p>Copyright &copy; 2026 ClothingCo. All rights reserved.</p>
+    <!-- &copy; = HTML entity for the © copyright symbol -->
+  </footer>
+
+
+</body>
+<!-- </body> closes the visible page content -->
+
+</html>
+<!-- </html> must be the very last line. Closes the root element. -->
